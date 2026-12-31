@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+
+# Testing & audits
+playwright-report/
+test-results/
+inspect_ref/
+inspect_replica/
+
+# Local runtime state & env secrets
+data/
+.env
+.env*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
