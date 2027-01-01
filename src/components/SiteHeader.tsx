@@ -55,17 +55,50 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="w-full bg-white">
-      {/* Top Promotional Shipping Bar */}
-      <div className="bg-[#02537e] px-6 py-2 text-center text-white">
-        <p className="mx-auto max-w-[1280px] text-[13px] font-normal leading-snug tracking-normal">
-          {SITE_INFO.promoBar}
-        </p>
+    <>
+      {/* Top Promotional Shipping Bar with Original Botanical Leaf Accents */}
+      <div className="w-full bg-[#02537e] px-6 py-2.5 text-center text-white">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-center gap-3">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 46 26"
+            className="hidden h-5 w-9 shrink-0 text-white/90 sm:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4 22 C8 14, 15 9, 21 7 C19 15, 14 21, 4 22 Z" />
+            <path d="M4 22 C10 17, 15 12, 20 8" />
+            <path d="M16 19 C22 17, 27 12, 31 6 C26 7, 21 11, 16 19 Z" />
+            <path d="M34 14 C37 11, 41 7, 43 3 C39 4, 36 8, 34 14 Z" />
+          </svg>
+          <p className="text-[13px] font-normal leading-snug tracking-normal">
+            {SITE_INFO.promoBar}
+          </p>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 46 26"
+            className="hidden h-5 w-9 shrink-0 -scale-x-100 text-white/90 sm:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4 22 C8 14, 15 9, 21 7 C19 15, 14 21, 4 22 Z" />
+            <path d="M4 22 C10 17, 15 12, 20 8" />
+            <path d="M16 19 C22 17, 27 12, 31 6 C26 7, 21 11, 16 19 Z" />
+            <path d="M34 14 C37 11, 41 7, 43 3 C39 4, 36 8, 34 14 Z" />
+          </svg>
+        </div>
       </div>
 
-      {/* Main Header Row */}
-      <div className="relative border-b border-[#e2e2e2] bg-white">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-3 lg:px-6 lg:py-4">
+      {/* Main Sticky Header Row */}
+      <header className="sticky top-0 z-40 w-full border-b border-[#e2e2e2] bg-white/95 backdrop-blur-sm shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+        <div className="relative">
+          <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-3 lg:px-6 lg:py-4">
           {/* Mobile Menu Toggle */}
           <button
             type="button"
@@ -306,7 +339,8 @@ export function SiteHeader() {
             </form>
           </div>
         )}
-      </div>
+        </div>
+      </header>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
@@ -413,6 +447,6 @@ export function SiteHeader() {
           />
         </div>
       )}
-    </header>
+    </>
   );
 }

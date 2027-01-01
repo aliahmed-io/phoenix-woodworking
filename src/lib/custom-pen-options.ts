@@ -246,6 +246,98 @@ export const PLATING_OPTIONS: PlatingOption[] = [
   { id: 'gunmetal', name: 'Gunmetal', swatchColor: '#4e5459', priceAdderCents: 0 },
 ];
 
+export interface TipStyleOption {
+  id: 'tapered-ballpoint' | 'threaded-fountain' | 'two-tone-fountain' | 'bullet-cone' | 'stylus-tip';
+  name: string;
+  description: string;
+  priceAdderCents: number;
+}
+
+export const TIP_STYLE_OPTIONS: TipStyleOption[] = [
+  {
+    id: 'tapered-ballpoint',
+    name: 'Classic Tapered Ballpoint',
+    description: 'Mirror-turned nose cone with subtle grip ring & smooth Parker-style ballpoint.',
+    priceAdderCents: 0,
+  },
+  {
+    id: 'threaded-fountain',
+    name: 'Threaded Gold Fountain Nib',
+    description: 'Machined threaded coupler, slender grip, black pinstripe ring & engraved gold nib.',
+    priceAdderCents: 1500,
+  },
+  {
+    id: 'two-tone-fountain',
+    name: 'Two-Tone Filigree Fountain Nib',
+    description: 'Gold-and-rhodium engraved scrollwork nib with threaded brass coupler & ebonite feed.',
+    priceAdderCents: 2200,
+  },
+  {
+    id: 'bullet-cone',
+    name: 'Cartridge Bullet Cone',
+    description: 'Stepped brass-cartridge inspired tapered cone with bold collar bevel.',
+    priceAdderCents: 600,
+  },
+  {
+    id: 'stylus-tip',
+    name: 'Dual Stylus / Precision Tip',
+    description: 'Precision tapered cone finished with a soft capacitive touchscreen dome.',
+    priceAdderCents: 800,
+  },
+];
+
+export interface JewelryAccentOption {
+  id: 'classic-enamel' | 'pave-crystals' | 'filigree-engraved' | 'ruby-cabochon' | 'sapphire-cabochon';
+  name: string;
+  description: string;
+  swatchColor: string;
+  priceAdderCents: number;
+}
+
+export const JEWELRY_ACCENT_OPTIONS: JewelryAccentOption[] = [
+  {
+    id: 'classic-enamel',
+    name: 'Classic Black Enamel Band',
+    description: 'Stepped metallic center band with a sleek black enamel inlay ring.',
+    swatchColor: '#1a1a1a',
+    priceAdderCents: 0,
+  },
+  {
+    id: 'pave-crystals',
+    name: 'Pavé Crystal Clip & Band',
+    description: 'Sparkling faceted crystals inlaid down the clip spine and twin center-band rows.',
+    swatchColor: '#e6f4ff',
+    priceAdderCents: 1800,
+  },
+  {
+    id: 'filigree-engraved',
+    name: 'Engraved Filigree Scroll Band',
+    description: 'Ornate laser-etched metallic scrollwork wrapping the center band and collar.',
+    swatchColor: '#c9a959',
+    priceAdderCents: 1200,
+  },
+  {
+    id: 'ruby-cabochon',
+    name: 'Bezel-Set Ruby Crown',
+    description: 'Polished deep-crimson cabochon nestled in a metallic crown bezel.',
+    swatchColor: '#991b1b',
+    priceAdderCents: 1400,
+  },
+  {
+    id: 'sapphire-cabochon',
+    name: 'Bezel-Set Sapphire Crown',
+    description: 'Phoenix-blue cabochon set in a metallic finial bezel with matching accent ring.',
+    swatchColor: '#02537e',
+    priceAdderCents: 1400,
+  },
+];
+
+export const ENGRAVING_FILL_OPTIONS = [
+  { id: 'natural-burn', name: 'Natural Laser Burn', priceAdderCents: 0 },
+  { id: 'gold-fill', name: '24k Gold Color-Fill', priceAdderCents: 800 },
+  { id: 'silver-fill', name: 'Silver Metallic Fill', priceAdderCents: 800 },
+] as const;
+
 export const GIFT_BOX_OPTIONS: GiftBoxOption[] = [
   {
     id: 'velvet-sleeve',
@@ -310,9 +402,12 @@ export interface EstimateInput {
   woodId: string;
   finishId: string;
   platingId: string;
+  tipStyleId?: string;
+  jewelryAccentId?: string;
   giftBoxId: string;
   engravingEnabled: boolean;
   engravingPlacement?: 'box-lid' | 'pen-barrel' | 'both';
+  engravingFillId?: 'natural-burn' | 'gold-fill' | 'silver-fill';
   giftWrap: boolean;
   rushOrder: boolean;
   quantity: number;
@@ -331,11 +426,15 @@ export function calculateCustomPenEstimate(input: EstimateInput): CustomPenEstim
   const wood = WOOD_OPTIONS.find((w) => w.id === input.woodId) ?? WOOD_OPTIONS[0];
   const finish = FINISH_OPTIONS.find((f) => f.id === input.finishId) ?? FINISH_OPTIONS[0];
   const plating = PLATING_OPTIONS.find((p) => p.id === input.platingId) ?? PLATING_OPTIONS[0];
+  const tip = TIP_STYLE_OPTIONS.find((t) => t.id === input.tipStyleId);
+  const jewelry = JEWELRY_ACCENT_OPTIONS.find((j) => j.id === input.jewelryAccentId);
   const giftBox = GIFT_BOX_OPTIONS.find((b) => b.id === input.giftBoxId) ?? GIFT_BOX_OPTIONS[0];
+  const fill = ENGRAVING_FILL_OPTIONS.find((e) => e.id === input.engravingFillId);
 
   const engravingKey =
     input.engravingEnabled && input.engravingPlacement ? input.engravingPlacement : 'none';
-  const engravingFee = ENGRAVING_FEE_CENTS[engravingKey];
+  const engravingFee =
+    ENGRAVING_FEE_CENTS[engravingKey] + (input.engravingEnabled ? (fill?.priceAdderCents ?? 0) : 0);
   const giftWrapFee = input.giftWrap ? GIFT_WRAP_FEE_CENTS : 0;
 
   const unitBaseCents = style?.basePriceCents ?? 5500;
@@ -343,6 +442,8 @@ export function calculateCustomPenEstimate(input: EstimateInput): CustomPenEstim
     (wood?.priceAdderCents ?? 0) +
     (finish?.priceAdderCents ?? 0) +
     (plating?.priceAdderCents ?? 0) +
+    (tip?.priceAdderCents ?? 0) +
+    (jewelry?.priceAdderCents ?? 0) +
     (giftBox?.priceAdderCents ?? 0) +
     engravingFee +
     giftWrapFee;

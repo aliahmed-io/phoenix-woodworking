@@ -102,9 +102,12 @@ test.describe('Phoenix Woodworking Replica E2E', () => {
 
     await page.locator('#cust-name').fill('Taylor Tester');
     await page.locator('#cust-email').fill('taylor@example.com');
+    await page.locator('#cust-ref-upload').setInputFiles('public/images/20200925_093601.jpg');
+    await expect(page.getByText('1 / 3 attached')).toBeVisible();
     await page.getByRole('button', { name: /Submit Custom Pen Inquiry/i }).click();
 
     await expect(page.getByRole('heading', { name: /Custom Pen Inquiry Received!/i })).toBeVisible();
     await expect(page.getByText(/PW-CUST-\d{6}/)).toBeVisible();
+    await expect(page.getByText('Attached Reference Images')).toBeVisible();
   });
 });

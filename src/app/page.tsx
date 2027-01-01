@@ -137,39 +137,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Examples of the Fine Quality You Will Receive */}
-      <section className="bg-[#f6f6f6] py-14 lg:py-[72px]">
+      {/* 3. Examples of the Fine Quality You Will Receive — Premium Editorial Showcase */}
+      <section className="border-y border-[#e2e2e2] bg-[#f6f6f6] py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-6">
-          <div className="mb-10 text-center">
-            <h2 className="text-[29px] font-bold leading-tight text-[#1b1b1b] md:text-[31px] xl:text-[34px]">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#02537e]">
+              The Phoenix Standard
+            </p>
+            <h2 className="mt-3 text-[29px] font-bold leading-tight text-[#1b1b1b] md:text-[34px] xl:text-[38px]">
               Examples of the Fine Quality You Will Receive
             </h2>
-            <div className="mx-auto mt-3 h-[2px] w-12 bg-[#02537e]" aria-hidden="true" />
+            <div className="mx-auto mt-4 h-[2px] w-14 bg-[#02537e]" aria-hidden="true" />
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {HOME_QUALITY_CARDS.map((card) => (
-              <article key={card.title} className="flex flex-col items-center text-center">
-                <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden bg-white shadow-sm">
-                  <Image
-                    src={card.image}
-                    alt={card.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 280px"
-                    className="object-cover transition-transform duration-300 hover:scale-105"
-                  />
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-4">
+            {HOME_QUALITY_CARDS.map((card, idx) => (
+              <article
+                key={card.title}
+                className="group relative flex flex-col border border-[#e2e2e2] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#02537e]/40 hover:shadow-[0_14px_32px_rgba(2,83,126,0.12)]"
+              >
+                <div className="h-[3px] w-full bg-transparent transition-colors duration-300 group-hover:bg-[#02537e]" />
+                <div className="p-2.5 pb-0">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#161616]">
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 300px"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-3 top-3 bg-black/75 px-2 py-0.5 text-[10px] font-bold tracking-[0.16em] text-white">
+                      0{idx + 1}
+                    </span>
+                  </div>
                 </div>
-                <h3 className="text-[21px] font-bold leading-snug text-[#151515]">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#5e5e5e]">
-                  {card.description}
-                </p>
+                <div className="flex flex-1 flex-col px-6 pb-7 pt-5 text-center">
+                  <h3 className="text-[20px] font-bold leading-snug text-[#151515]">
+                    {card.title}
+                  </h3>
+                  <div className="mx-auto my-3 h-[1px] w-8 bg-[#dadada] transition-colors duration-300 group-hover:bg-[#02537e]" />
+                  <p className="text-[14px] leading-[1.65] text-[#5e5e5e]">{card.description}</p>
+                </div>
               </article>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/shop/ols/all?sortOption=descend_by_created_at"
               className="pw-btn-primary pw-btn-light-shadow text-[12px]"

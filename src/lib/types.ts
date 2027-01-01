@@ -113,6 +113,13 @@ export interface ContactInquiry {
   createdAt: string;
 }
 
+export interface ReferenceImageAttachment {
+  id: string;
+  url: string;
+  originalName: string;
+  sizeBytes: number;
+}
+
 export interface CustomPenInquiry {
   id: string;
   referenceCode: string;
@@ -122,12 +129,15 @@ export interface CustomPenInquiry {
   woodId: string;
   finishId: 'ca-gloss' | 'ca-satin' | 'pen-oil' | 'friction-polish' | 'paste-wax';
   platingId: string;
+  tipStyleId: string;
+  jewelryAccentId: string;
   giftBoxId: 'velvet-sleeve' | 'single-wood-box' | 'double-wood-box' | 'display-window-box';
   engravingEnabled: boolean;
   engravingPlacement?: 'box-lid' | 'pen-barrel' | 'both';
   engravingLine1?: string;
   engravingLine2?: string;
   engravingFont?: 'classic-serif' | 'modern-sans' | 'cursive-script';
+  engravingFillId?: 'natural-burn' | 'gold-fill' | 'silver-fill';
   giftOccasion: string;
   giftWrap: boolean;
   giftMessage?: string;
@@ -139,6 +149,7 @@ export interface CustomPenInquiry {
   customerEmail: string;
   customerPhone?: string;
   additionalNotes?: string;
+  referenceImages?: ReferenceImageAttachment[];
   estimatedTotalCents: number;
   createdAt: string;
 }

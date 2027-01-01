@@ -3,21 +3,35 @@
 import { useEffect, useState } from 'react';
 
 const COOKIE_KEY = 'pw_cookie_consent';
+const OPEN_EVENT = 'pw:open-cookie-banner';
+
+export function triggerCookieBanner(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(OPEN_EVENT));
+  }
+}
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const onOpen = () => setVisible(true);
+    window.addEventListener(OPEN_EVENT, onOpen);
+
+    let timer: number | undefined;
     try {
       const saved = window.localStorage.getItem(COOKIE_KEY);
       if (!saved) {
-        const timer = window.setTimeout(() => setVisible(true), 600);
-        return () => window.clearTimeout(timer);
+        timer = window.setTimeout(() => setVisible(true), 450);
       }
     } catch {
-      // ignore storage restrictions
+      timer = window.setTimeout(() => setVisible(true), 450);
     }
-    return undefined;
+
+    return () => {
+      window.removeEventListener(OPEN_EVENT, onOpen);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, []);
 
   const handleChoice = (choice: 'accepted' | 'declined') => {
@@ -35,7 +49,7 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed right-6 bottom-6 left-6 z-[10000] max-w-[400px] rounded-[7px] bg-[#161616] p-6 text-white shadow-[0_2px_6px_0px_rgba(0,0,0,0.3)] md:left-auto"
+      className="fixed right-6 bottom-6 left-6 z-[10000] max-w-[400px] rounded-[7px] border border-white/10 bg-[#161616] p-6 text-white shadow-[0_8px_24px_rgba(0,0,0,0.45)] md:left-auto"
     >
       <h3 className="text-lg font-bold leading-snug text-white">This website uses cookies.</h3>
       <p className="mt-2 text-xs leading-relaxed text-[#a9a9a9]">

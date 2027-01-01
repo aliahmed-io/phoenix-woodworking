@@ -65,6 +65,12 @@ export const customPenInquirySchema = z
     woodId: z.string().trim().min(1, 'Please select a wood or blank material').max(60),
     finishId: z.enum(['ca-gloss', 'ca-satin', 'pen-oil', 'friction-polish', 'paste-wax']),
     platingId: z.string().trim().min(1, 'Please select hardware plating').max(60),
+    tipStyleId: z
+      .enum(['tapered-ballpoint', 'threaded-fountain', 'two-tone-fountain', 'bullet-cone', 'stylus-tip'])
+      .default('tapered-ballpoint'),
+    jewelryAccentId: z
+      .enum(['classic-enamel', 'pave-crystals', 'filigree-engraved', 'ruby-cabochon', 'sapphire-cabochon'])
+      .default('classic-enamel'),
     giftBoxId: z.enum([
       'velvet-sleeve',
       'single-wood-box',
@@ -76,6 +82,7 @@ export const customPenInquirySchema = z
     engravingLine1: z.string().trim().max(28, 'Line 1 must be 28 characters or fewer').optional(),
     engravingLine2: z.string().trim().max(28, 'Line 2 must be 28 characters or fewer').optional(),
     engravingFont: z.enum(['classic-serif', 'modern-sans', 'cursive-script']).optional(),
+    engravingFillId: z.enum(['natural-burn', 'gold-fill', 'silver-fill']).default('natural-burn'),
     giftOccasion: z.string().trim().min(1).max(80).default('Personal / Everyday Carry'),
     giftWrap: z.boolean().default(false),
     giftMessage: z.string().trim().max(240, 'Gift message must be 240 characters or fewer').optional(),
@@ -86,6 +93,17 @@ export const customPenInquirySchema = z
     customerEmail: z.string().trim().toLowerCase().email('Please enter a valid email address').max(160),
     customerPhone: z.string().trim().max(40).optional(),
     additionalNotes: z.string().trim().max(2000, 'Notes are too long').optional(),
+    referenceImages: z
+      .array(
+        z.object({
+          id: z.string().trim().min(1).max(80),
+          url: z.string().trim().startsWith('/api/uploads/reference/').max(200),
+          originalName: z.string().trim().min(1).max(120),
+          sizeBytes: z.number().int().min(1).max(5 * 1024 * 1024),
+        }),
+      )
+      .max(3, 'You can attach up to 3 reference images')
+      .optional(),
   })
   .superRefine((data, ctx) => {
     if (data.engravingEnabled && !data.engravingLine1?.trim() && !data.engravingLine2?.trim()) {

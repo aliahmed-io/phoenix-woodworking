@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { SITE_INFO } from '@/lib/tokens';
+import { triggerCookieBanner } from './CookieBanner';
 
 export function SiteFooter() {
   return (
@@ -10,7 +13,7 @@ export function SiteFooter() {
             <p className="text-xs leading-relaxed text-[#919191]">{SITE_INFO.copyright}</p>
             <p className="text-xs leading-relaxed text-[#919191]">{SITE_INFO.storeHours}</p>
           </div>
-          <nav aria-label="Footer navigation" className="flex items-center gap-6">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-6">
             <Link
               href="/custom-order"
               className="text-xs font-bold uppercase tracking-[0.063em] text-[#e2e2e2] transition-colors hover:text-[#49b3fe]"
@@ -29,6 +32,13 @@ export function SiteFooter() {
             >
               Privacy Policy
             </Link>
+            <button
+              type="button"
+              onClick={triggerCookieBanner}
+              className="text-xs font-bold uppercase tracking-[0.063em] text-[#919191] transition-colors hover:text-[#49b3fe]"
+            >
+              Cookie Settings
+            </button>
           </nav>
         </div>
       </div>
